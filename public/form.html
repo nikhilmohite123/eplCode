@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Innovation — EPL Idea Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="form-page">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="javascript:history.back()" class="back-btn">← Back</a>
+      <div class="logo">
+        <img src="epl-logo.png" alt="EPL Idea Hub" class="logo-img" />
+        <div class="logo-divider"></div>
+        <div class="logo-text-block">
+          <span class="logo-title">epl idea hub</span>
+        </div>
+      </div>
+      <div class="header-nav">
+        <span class="header-tagline">Innovation Submission Portal</span>
+        <div class="translate-wrap" id="google_translate_element"></div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Avatar -->
+        <div class="avatar-wrap" id="avatarWrap">
+          <div class="avatar-trigger">
+            <div class="avatar-circle" id="avatarCircle"></div>
+            <div class="avatar-inline-info">
+              <span class="avatar-inline-name" id="avatarInlineName">Loading…</span>
+              <span class="avatar-inline-loc"  id="avatarInlineLoc"></span>
+            </div>
+            <span class="avatar-caret">▾</span>
+          </div>
+          <div class="avatar-dropdown" id="avatarDropdown">
+            <div class="avatar-dd-row">
+              <div class="avatar-dd-circle" id="avatarDdCircle"></div>
+              <div>
+                <div class="avatar-dd-name"    id="avatarDdName"></div>
+                <div class="avatar-dd-uid"     id="avatarDdUid"></div>
+              </div>
+            </div>
+            <div class="avatar-dd-divider"></div>
+            <div class="avatar-dd-detail"><span class="avatar-dd-label">Country</span>  <span id="avatarDdCountry">—</span></div>
+            <div class="avatar-dd-detail"><span class="avatar-dd-label">Location</span> <span id="avatarDdLocation">—</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="form-main">
+    <div class="form-container">
+
+      <div class="form-header">
+        <div class="module-badge" id="moduleBadge"></div>
+        <h1 id="formTitle">Innovation Submission</h1>
+        <p id="formSubtitle" class="form-subtitle"></p>
+      </div>
+
+      <form id="innovationForm" enctype="multipart/form-data">
+        <input type="hidden" id="moduleType" name="module_type" />
+
+        <!-- Team Member — pre-filled from user profile -->
+        <div class="form-group">
+          <label for="teamMember">Team Member <span class="required">*</span>
+          </label>
+          <input type="text" id="teamMember" name="team_member" placeholder="Enter team member name(s)" required />
+        </div>
+
+        <!-- Innovation Details -->
+        <div class="form-group">
+          <label for="innovationDetails">Innovation Details <span class="required">*</span></label>
+          <textarea id="innovationDetails" name="innovation_details" rows="5" placeholder="Describe your innovation in detail..." required></textarea>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="form-group">
+          <label>Images <span class="optional">(Optional)</span></label>
+          <div class="upload-zone" id="uploadZone">
+            <div class="upload-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M24 8L24 32M14 18L24 8L34 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 36L8 40L40 40L40 36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="upload-text">Drag &amp; drop images here</p>
+            <p class="upload-sub">or</p>
+            <label class="upload-btn" for="imageInput">
+              Browse Files
+              <input type="file" id="imageInput" name="images" multiple accept="image/*" capture="environment" />
+            </label>
+            <p class="upload-hint">JPG, PNG, GIF, WebP · Multiple files allowed</p>
+          </div>
+          <div class="image-preview-grid" id="imagePreviewGrid"></div>
+        </div>
+
+        <!-- Comments -->
+        <div class="form-group">
+          <label for="comments">Comments</label>
+          <textarea id="comments" name="comments" rows="3" placeholder="Additional comments or context..."></textarea>
+        </div>
+
+        <!-- Company + Country -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="companyName">Company Name <span class="required">*</span></label>
+            <input type="text" id="companyName" name="company_name" placeholder="Enter company name" required />
+          </div>
+          <div class="form-group">
+            <label for="country">Country <span class="required">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="country" name="country" required>
+                <option value="" disabled selected>Select country</option>
+                <option value="China">China</option>
+                <option value="India">India</option>
+                <option value="US">United States</option>
+              </select>
+              <span class="select-arrow">⌄</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="form-group">
+          <label for="location">Location <span class="required">*</span>
+          </label>
+          <div class="select-wrapper">
+            <select id="location" name="location" required>
+              <option value="" disabled selected>Select country first</option>
+            </select>
+            <span class="select-arrow">⌄</span>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="form-group">
+          <label for="links">Links</label>
+          <input type="url" id="links" name="links" placeholder="https://reference-link.com" />
+        </div>
+
+        <!-- ══ CONTACT WINDOWS ══ -->
+        <div class="form-divider"><span>Contact Information</span></div>
+
+        <div class="contact-list" id="contactList"></div>
+
+        <button type="button" class="add-contact-btn" id="addContactBtn" onclick="addContactRow()">
+          <span>+</span> Add Another Contact
+        </button>
+
+        <div class="form-actions">
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="btn-text">Submit Innovation</span>
+            <span class="btn-icon">→</span>
+            <div class="btn-loader"></div>
+          </button>
+        </div>
+
+      </form>
+
+      <div class="success-message" id="successMessage" style="display:none;">
+        <div class="success-icon">✓</div>
+        <h2>Innovation Submitted!</h2>
+        <p>Thank you for sharing your idea. Our team will review your submission.</p>
+        <a href="index.html" class="back-home-btn">Back to Home</a>
+      </div>
+
+      <div class="error-banner" id="errorBanner" style="display:none;"></div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 EPL Idea Hub</p>
+  </footer>
+
+
+  <!-- ══ VALIDATION POPUP ══ -->
+  <div class="validation-popup-overlay" id="validationPopup">
+    <div class="validation-popup">
+      <div class="validation-popup-icon">⚠️</div>
+      <h3 class="validation-popup-title" id="validationPopupTitle"></h3>
+      <p  class="validation-popup-msg"   id="validationPopupMessage"></p>
+      <button class="validation-popup-btn" onclick="document.getElementById('validationPopup').classList.remove('open')">
+        OK, Fix It
+      </button>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/locations.js"></script>
+  <script src="js/form.js"></script>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        { pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE },
+        'google_translate_element'
+      );
+    }
+  </script>
+  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

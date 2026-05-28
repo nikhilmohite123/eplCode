@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Idea Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo" id="logoHome">
+        <img src="epl-logo.png" alt="EPL Idea Hub" class="logo-img" />
+        <div class="logo-divider"></div>
+        <div class="logo-text-block">
+          <span class="logo-title"> idea hub</span>
+        </div>
+      </div>
+
+      <div class="header-nav" id="headerNav">
+        
+        <div class="translate-wrap" id="google_translate_element"></div>
+      </div>
+
+      <div class="header-actions">
+        <button class="add-entry-btn" id="addEntryBtn" style="display:none;" onclick="openAddEntry()">
+          <span class="add-icon">+</span> Add Entry
+        </button>
+        <!-- Avatar -->
+        <div class="avatar-wrap" id="avatarWrap">
+          <div class="avatar-trigger">
+            <div class="avatar-circle" id="avatarCircle"></div>
+            <div class="avatar-inline-info">
+              <span class="avatar-inline-name" id="avatarInlineName">Loading…</span>
+              <span class="avatar-inline-loc"  id="avatarInlineLoc"></span>
+            </div>
+            <span class="avatar-caret">▾</span>
+          </div>
+          <div class="avatar-dropdown" id="avatarDropdown">
+            <div class="avatar-dd-row">
+              <div class="avatar-dd-circle" id="avatarDdCircle"></div>
+              <div>
+                <div class="avatar-dd-name"    id="avatarDdName"></div>
+                <div class="avatar-dd-uid"     id="avatarDdUid"></div>
+              </div>
+            </div>
+            <div class="avatar-dd-divider"></div>
+            <div class="avatar-dd-detail"><span class="avatar-dd-label">Country</span>  <span id="avatarDdCountry">—</span></div>
+            <div class="avatar-dd-detail"><span class="avatar-dd-label">Location</span> <span id="avatarDdLocation">—</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ LANDING VIEW ══ -->
+  <main class="landing-main" id="landingView">
+    <div class="hero-text">
+      <h1><span class="accent">idea hub</span></h1>
+      <p>Select a category to view and manage innovation submissions.</p>
+    </div>
+    <div class="module-grid">
+
+      <button class="module-card" data-module="material" onclick="openModule('material')">
+        <div class="card-icon">
+          <svg viewBox="0 0 48 48" fill="none"><polygon points="24,4 44,14 44,34 24,44 4,34 4,14" stroke="currentColor" stroke-width="2"/><polygon points="24,12 36,18 36,30 24,36 12,30 12,18" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>
+        </div>
+        <div class="card-content">
+          <h2>Material</h2>
+          <p class="card-desc">Material Innovation Ideas</p>
+          <p class="card-examples">Polymers, Resins, Films, Laminates &amp; more</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </button>
+
+      <button class="module-card" data-module="functional" onclick="openModule('functional')">
+        <div class="card-icon">
+          <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="8" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/><rect x="26" y="8" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/><rect x="8" y="26" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/><rect x="26" y="26" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.2"/></svg>
+        </div>
+        <div class="card-content">
+          <h2>Functional</h2>
+          <p class="card-desc">Functional Innovation Ideas</p>
+          <p class="card-examples">Applicators, Dispensers, Caps &amp; Closures</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </button>
+
+      <button class="module-card" data-module="aesthetic" onclick="openModule('aesthetic')">
+        <div class="card-icon">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2"/><path d="M14 24 Q19 14 24 24 Q29 34 34 24" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="10" r="2.5" fill="currentColor"/><circle cx="36" cy="17" r="2" fill="currentColor" opacity="0.6"/><circle cx="12" cy="17" r="2" fill="currentColor" opacity="0.6"/></svg>
+        </div>
+        <div class="card-content">
+          <h2>Aesthetic</h2>
+          <p class="card-desc">Aesthetic Innovation Ideas</p>
+          <p class="card-examples">Decoration, Embellishments, Printing, Coating</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </button>
+
+      <button class="module-card" data-module="others" onclick="openModule('others')">
+        <div class="card-icon">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="3" fill="currentColor"/><circle cx="10" cy="24" r="3" fill="currentColor" opacity="0.7"/><circle cx="38" cy="24" r="3" fill="currentColor" opacity="0.7"/><path d="M24 8L24 16M24 32L24 40M8 12L14 18M34 30L40 36M8 36L14 30M34 18L40 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="card-content">
+          <h2>Others</h2>
+          <p class="card-desc">Other Innovation Ideas</p>
+          <p class="card-examples">Any other packaging-related developments</p>
+        </div>
+        <div class="card-arrow">→</div>
+      </button>
+
+    </div>
+  </main>
+
+  <!-- ══ TABLE VIEW ══ -->
+  <main class="table-main" id="tableView" style="display:none;">
+    <div class="table-topbar">
+      <div class="table-topbar-left">
+        <div class="module-pill" id="tablePill"></div>
+        <h2 class="table-title" id="tableTitle"></h2>
+      </div>
+      <div class="table-topbar-right">
+        <!-- Search: text + country + location -->
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="tableSearch" placeholder="Search…" oninput="filterTable()" />
+        </div>
+        <div class="select-wrapper search-select-wrap">
+          <select id="filterCountry" onchange="onFilterCountryChange()">
+            <option value="">All Countries</option>
+            <option value="China">China</option>
+            <option value="India">India</option>
+            <option value="US">United States</option>
+          </select>
+          <span class="select-arrow">⌄</span>
+        </div>
+        <div class="select-wrapper search-select-wrap">
+          <select id="filterLocation" onchange="filterTable()">
+            <option value="">All Locations</option>
+          </select>
+          <span class="select-arrow">⌄</span>
+        </div>
+        <div class="record-count" id="recordCount">0 entries</div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="data-table" id="dataTable">
+        <thead>
+          <tr>
+            <th class="col-id">Ref No.</th>
+            <th class="col-team">Team Member</th>
+            <th class="col-details">Innovation Details</th>
+            <th class="col-images">Images</th>
+            <th class="col-comments">Comments</th>
+            <th class="col-company">Company</th>
+            <th class="col-country">Country</th>
+            <th class="col-location">Location</th>
+            <!-- Contacts split into 3 sub-columns -->
+            <th class="col-cont-name">Contact Name</th>
+            <th class="col-cont-email">Contact Email</th>
+            <th class="col-cont-phone">Contact Phone</th>
+            <th class="col-links">Links</th>
+            <th class="col-date">Submitted</th>
+            <th class="col-actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="table-empty" id="tableEmpty" style="display:none;">
+        <div class="empty-icon">📋</div>
+        <p class="empty-title">No entries yet</p>
+        <p class="empty-sub">Click <strong>Add Entry</strong> in the top bar to submit the first innovation.</p>
+      </div>
+      <div class="table-loading" id="tableLoading">
+        <div class="spinner"></div>
+        <p>Loading data…</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ══ LIGHTBOX ══ -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()">×</button>
+      <img id="lightboxImg" src="" alt="Preview" />
+    </div>
+  </div>
+
+  <!-- ══ DELETE CONFIRM MODAL ══ -->
+  <div class="modal-overlay" id="deleteModal" style="display:none;">
+    <div class="confirm-modal">
+      <div class="modal-icon">🗑</div>
+      <h3>Delete Entry</h3>
+      <p>Are you sure you want to delete this innovation entry? This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn-delete-confirm" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ EDIT MODAL ══ -->
+  <div class="modal-overlay" id="editModal" style="display:none;">
+    <div class="edit-modal">
+      <div class="edit-modal-header">
+        <div>
+          <div class="edit-modal-badge" id="editModalBadge"></div>
+          <h2 class="edit-modal-title">Edit Innovation Entry</h2>
+        </div>
+        <button class="edit-close-btn" onclick="closeEditModal()">×</button>
+      </div>
+
+      <div class="edit-modal-body">
+        <form id="editForm" enctype="multipart/form-data">
+          <input type="hidden" id="editId" />
+          <input type="hidden" id="editRemoveFileIds" name="remove_file_ids" value="" />
+
+          <div class="form-group">
+            <label for="editTeamMember">Team Member <span class="required">*</span></label>
+            <input type="text" id="editTeamMember" name="team_member" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editInnovationDetails">Innovation Details <span class="required">*</span></label>
+            <textarea id="editInnovationDetails" name="innovation_details" rows="4" required></textarea>
+          </div>
+
+          <div class="form-group" id="existingImagesGroup">
+            <label>Current Images</label>
+            <div class="existing-images-grid" id="existingImagesGrid"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Add More Images <span class="optional">(Optional)</span></label>
+            <div class="upload-zone upload-zone--sm" id="editUploadZone">
+              <label class="upload-btn" for="editImageInput">
+                + Upload Images
+                <input type="file" id="editImageInput" name="images" multiple accept="image/*" capture="environment" />
+              </label>
+              <p class="upload-hint">JPG, PNG, GIF, WebP</p>
+            </div>
+            <div class="image-preview-grid" id="editPreviewGrid"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="editComments">Comments</label>
+            <textarea id="editComments" name="comments" rows="3"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editCompanyName">Company Name <span class="required">*</span></label>
+              <input type="text" id="editCompanyName" name="company_name" required placeholder="Enter company name" />
+            </div>
+            <div class="form-group">
+              <label for="editCountry">Country <span class="required">*</span></label>
+              <div class="select-wrapper">
+                <select id="editCountry" name="country" required>
+                  <option value="">Select country</option>
+                  <option value="China">China</option>
+                  <option value="India">India</option>
+                  <option value="US">United States</option>
+                </select>
+                <span class="select-arrow">⌄</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="editLocation">Location <span class="required">*</span></label>
+            <div class="select-wrapper">
+              <select id="editLocation" name="location" required>
+                <option value="">Select country first</option>
+              </select>
+              <span class="select-arrow">⌄</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="editLinks">Links</label>
+            <input type="url" id="editLinks" name="links" />
+          </div>
+
+          <div class="form-divider"><span>Contact Information</span></div>
+          <div class="contact-list" id="editContactRows"></div>
+          <button type="button" class="add-contact-btn" onclick="addEditContact()">
+            <span>+</span> Add Another Contact
+          </button>
+
+          <div class="error-banner" id="editErrorBanner" style="display:none;"></div>
+        </form>
+      </div>
+
+      <div class="edit-modal-footer">
+        <button class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+        <button class="btn-save" id="saveEditBtn" onclick="submitEdit()">
+          <span class="btn-save-text">Save Changes</span>
+          <div class="btn-loader-sm" id="editBtnLoader"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>© 2025 EPL Idea Hub</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/locations.js"></script>
+  <script src="js/index.js"></script>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        { pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE },
+        'google_translate_element'
+      );
+    }
+  </script>
+  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
