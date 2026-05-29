@@ -1,22 +1,81 @@
 // locations.js — Country-based location data
+ 
 const LOCATIONS = {
-  China: [
-    "Beijing", "Shanghai", "Guangzhou", "Shenzhen", "Chengdu",
-    "Hangzhou", "Wuhan", "Xi'an", "Chongqing", "Nanjing",
-    "Tianjin", "Suzhou", "Dongguan", "Foshan", "Zhengzhou"
-  ],
-  India: [
-    "Mumbai", "Delhi", "Bangalore", "Hyderabad", "Chennai",
-    "Kolkata", "Pune", "Ahmedabad", "Jaipur", "Surat",
-    "Lucknow", "Kanpur", "Nagpur", "Indore", "Bhopal"
-  ],
-  US: [
-    "New York, NY", "Los Angeles, CA", "Chicago, IL", "Houston, TX",
-    "Phoenix, AZ", "Philadelphia, PA", "San Antonio, TX", "San Diego, CA",
-    "Dallas, TX", "San Jose, CA", "Austin, TX", "Jacksonville, FL",
-    "Fort Worth, TX", "Columbus, OH", "Charlotte, NC"
-  ]
+    INDIA: [
+        "HO",
+        "VASIND",
+        "MURBAD",
+        "WADA",
+        "SILVASA",
+        "GOA",
+        "NALAGARH",
+        "BHIWANDI DEOPT",
+        "CHAKAN",
+        "VAPI",
+        "ASSAM",
+        "MANPURA",
+        "MANAKPUR",
+        "SANAND",
+        "Central SCM",
+        "Corp SC",
+        "Corp Tech"
+    ],
+ 
+    EGYPT: [
+        "EGYPT"
+    ],
+ 
+    USA: [
+        "DAN"
+    ],
+ 
+    MEXICO: [
+        "EPL Propack de Mexico ( MEX-N )"
+    ],
+ 
+    COLOMBIA: [
+        "COL"
+    ],
+ 
+    BRAZIL: [
+        "BRAZIL"
+    ],
+ 
+    CHINA: [
+        "EPGL",
+        "EPHB",
+        "EPTB",
+        "EPKB",
+        "EAP"
+    ],
+ 
+    PHILIPPINES: [
+        "EPPI"
+    ],
+ 
+    POLAND: [
+        "POLAND"
+    ],
+ 
+    EUROPE: [
+        "Europe",
+        "EDG"
+    ],
+ 
+    RUSSIA: [
+        "RUSSIA"
+    ],
+ 
+    UK: [
+        "UK"
+    ],
+ 
+    UNKNOWN: [
+        "COL SAS",
+        "EPSL"
+    ]
 };
-
+ 
 // Expose for use in form.js
 window.LOCATIONS = LOCATIONS;
+ 
